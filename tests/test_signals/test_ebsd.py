@@ -1824,7 +1824,8 @@ class TestAverageNonLocalNeighbourPatternsEBSD:
 
         assert np.array_equal(s_lazy.data, s2.data)
 
-    def test_estimate_sigma_and_distances(self):
+    @pytest.mark.parametrize("saturation_protect", [True, False])
+    def test_estimate_sigma_and_distances(self, saturation_protect):
         """Sigma and distances estimated chunk by chunk are equal to
         those from PyEBSDIndex for the whole scan at once.
         """
@@ -1848,11 +1849,13 @@ class TestAverageNonLocalNeighbourPatternsEBSD:
             rowstartcount=np.array([0, 12]),
             colstartcount=np.array([0, 14]),
             indices=np.flatnonzero(~signal_mask).astype(np.int64),
-            saturation_protect=True,
+            saturation_protect=saturation_protect,
         )
 
         dask_array = da.from_array(data, chunks=(4, 5, -1, -1))
-        sigma_and_distances = _estimate_sigma_and_distances(dask_array, signal_mask)
+        sigma_and_distances = _estimate_sigma_and_distances(
+            dask_array, signal_mask, saturation_protect=saturation_protect
+        )
         assert isinstance(sigma_and_distances, da.Array)
         sigma_and_distances = sigma_and_distances.compute()
         assert sigma_and_distances.shape == (12, 14, 10)
