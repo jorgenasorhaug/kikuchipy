@@ -1831,7 +1831,7 @@ class TestAverageNonLocalNeighbourPatternsEBSD:
         """
         from pyebsdindex.nlpar_cpu import NLPAR
 
-        from kikuchipy.pattern._nlpar import _estimate_sigma_and_distances
+        from kikuchipy.pattern._non_local_averaging import _estimate_sigma_and_distances
 
         rng = np.random.default_rng(42)
         data = rng.integers(0, 200, (12, 14, 8, 8), dtype=np.uint8)

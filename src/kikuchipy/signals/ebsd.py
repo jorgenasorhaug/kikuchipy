@@ -67,7 +67,7 @@ from kikuchipy.indexing.similarity_metrics._normalized_dot_product import (
 )
 from kikuchipy.indexing.similarity_metrics._similarity_metric import SimilarityMetric
 from kikuchipy.io._io import _save
-from kikuchipy.pattern._nlpar import _average_non_local_neighbour_patterns
+from kikuchipy.pattern._non_local_averaging import _average_non_local_neighbour_patterns
 from kikuchipy.pattern._pattern import (
     FILTER_DOMAIN,
     REMOVAL_OPERATION,
@@ -1207,7 +1207,7 @@ class EBSD(KikuchipySignal2D):
         one chunk at a time.
         """
         verify_dependency_or_raise("pyebsdindex", "Non-local pattern averaging")
-        from kikuchipy.pattern._nlpar import (
+        from kikuchipy.pattern._non_local_averaging import (
             _estimate_sigma_and_distances,
             _optimise_lambda,
         )
